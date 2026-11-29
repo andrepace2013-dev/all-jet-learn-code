@@ -1,0 +1,70 @@
+from turtle import*
+import random
+from time import*
+colormode(255)
+pen=Turtle()
+pen.speed(0)
+pen.hideturtle()
+screen=Screen()
+screen.bgcolor('black')
+screen.setup(width=700, height=700)
+r=random.randint(0,2)
+def circle():
+    pen.up()
+    pen.goto(random.randint(-300,300),random.randint(-300,300))
+    r=random.randint(0,255)
+    g=random.randint(0,255)
+    b=random.randint(0,255)
+    pen.color( (r,g,b))
+    pen.down()
+    radiusc=random.randint(30,150)
+    pen.begin_fill()
+    pen.circle(radiusc)
+    pen.end_fill()
+def sqaure():
+    pen.up()
+    pen.goto(random.randint(-300,300),random.randint(-300,300))
+    r=random.randint(0,255)
+    g=random.randint(0,255)
+    b=random.randint(0,255)
+    pen.color( (r,g,b))
+    pen.down()
+    radiuss=random.randint(30,150)
+    pen.begin_fill()
+    for i in range (4):
+        pen.forward(radiuss)
+        pen.right(90)
+    pen.end_fill()
+def triangle():
+    pen.up()
+    pen.goto(random.randint(-300,300),random.randint(-300,300))
+    r=random.randint(0,255)
+    g=random.randint(0,255)
+    b=random.randint(0,255)
+    pen.color( (r,g,b))
+    pen.down()
+    radiust=random.randint(30,150)
+    pen.begin_fill()
+    for _ in range(3):
+        pen.forward(radiust)
+        pen.right(120)
+    pen.end_fill()
+delay=1
+while True:
+    r=random.randint(0,2)
+    if r==0:
+        circle()
+        sleep(delay)
+        pen.clear()
+        delay=max(0.1,delay-0.05)
+    if r==1:
+        sqaure()
+        sleep(delay)
+        pen.clear()
+        delay=max(0.1,delay-0.05)
+    if r==2:
+        triangle()
+        sleep(delay)
+        pen.clear()
+        delay=max(0.1,delay-0.05)
+done()
